@@ -1,0 +1,97 @@
+{
+  "_help": "Shared defaults. Your personal rules go in user_rules.json (see user_rules.example.json); it is merged on top of this file, so keep this one generic. Keys and values are folded artist names (lowercase, no punctuation). 'aliases' merges a variant into a canonical artist. 'not_artists' drops names that are really track titles or placeholders from artist-level stats; their likes still count toward totals. Collabs written as 'A and B', 'A x B' are split so each artist gets the like; list a real band name with 'and'/'x' in 'keep_together' so it is not split. 'duality' is the pair of artists (folded names) compared side by side in highlights. 'uploader_keywords' maps any SoundCloud account whose name contains the keyword to that artist, for likes with no artist. 'focus_sources': listens from these sources drive duos, highlights and duality. SoundCloud is parked but its data is kept; add 'soundcloud' back to include it. 'duality_pairs' pins artist pairs to compare on genre. Leave it empty to find them automatically: your most-listened artists with the farthest-apart genres (contrast = 1 minus the share of genres in common). 'genre_families' groups genre tags into broad families (first match wins; unmatched tags go to 'other'). Contrast between two artists compares their family mix. 'soft_hard_scale' places each genre family from 0 (soft) to 1 (hard). An artist's softness is the average of their families. Duality is the gap between two artists on this scale.",
+  "not_artists": [
+    "unknown",
+    "unreleased",
+    "solo"
+  ],
+  "focus_sources": [
+    "spotify",
+    "local"
+  ],
+  "genre_families": {
+    "hip hop": [
+      "hip hop",
+      "rap",
+      "trap",
+      "drill",
+      "horrorcore",
+      "mumble",
+      "cloud rap",
+      "southern",
+      "g-funk",
+      "gangsta",
+      "conscious",
+      "drumless",
+      "crunk",
+      "grime"
+    ],
+    "r&b and soul": [
+      "r&b",
+      "rnb",
+      "soul",
+      "quiet storm",
+      "neo soul",
+      "funk"
+    ],
+    "jazz": [
+      "jazz",
+      "bebop",
+      "swing"
+    ],
+    "indie and rock": [
+      "indie",
+      "rock",
+      "alternative",
+      "folk",
+      "jangle",
+      "dream pop",
+      "bedroom",
+      "shoegaze",
+      "psych",
+      "punk",
+      "emo",
+      "grunge"
+    ],
+    "pop": [
+      "pop"
+    ],
+    "electronic": [
+      "electro",
+      "house",
+      "edm",
+      "techno",
+      "trance",
+      "dubstep",
+      "ambient",
+      "downtempo",
+      "dance",
+      "drum and bass",
+      "garage",
+      "synth"
+    ],
+    "classical and other": [
+      "classical",
+      "soundtrack",
+      "world",
+      "reggae",
+      "latin",
+      "gospel",
+      "country"
+    ]
+  },
+  "soft_hard_scale": {
+    "r&b and soul": 0.1,
+    "jazz": 0.1,
+    "classical and other": 0.3,
+    "pop": 0.5,
+    "indie and rock": 0.5,
+    "other": 0.5,
+    "electronic": 0.7,
+    "hip hop": 0.9
+  },
+  "aliases": {},
+  "uploader_keywords": {},
+  "keep_together": [],
+  "duality_pairs": []
+}

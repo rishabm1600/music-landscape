@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Music Landscape Wrapped</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one phone-width story column, each slide a full card with a single hero figure.
+   Palette: ink-plum ground, warm coral for "hard" listening, ice blue for "soft", gold for records.
+   Type: Unbounded for the big numbers, Inter for copy, JetBrains Mono for data labels. */
+:root {
+  --bg: #0c0b12;
+  --panel: #161420;
+  --line: #2a2638;
+  --ink: #f4f0e8;
+  --mute: #958ea6;
+  --hard: #ff5d3b;
+  --soft: #8fd6e8;
+  --gold: #f2c66d;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --text: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body {
+  font-family: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 64px;
+  -webkit-font-smoothing: antialiased;
+}
+.story { max-width: 440px; margin: 0 auto; display: grid; gap: 16px; }
+.slide {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 28px 24px 26px;
+  overflow: hidden;
+  min-width: 0;
+}
+.slide.bleed { background: linear-gradient(160deg, #241a2c 0%, #0c0b12 70%); }
+.kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+h1, h2, .big {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 10px 0 0;
+  text-wrap: balance;
+}
+h1 { font-size: 46px; }
+h2 { font-size: 30px; }
+.big { font-size: 64px; font-variant-numeric: tabular-nums; }
+.lede { color: var(--mute); margin: 14px 0 0; max-width: 34ch; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.hard { color: var(--hard); }
+.soft { color: var(--soft); }
+.gold { color: var(--gold); }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); min-width: 0; }
+.row:first-of-type { border-top: 0; }
+.row span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.foot { font-family: var(--mono); font-size: 11px; color: var(--mute); margin-top: 16px; }
+
+/* cover */
+.cover h1 { font-size: 58px; }
+.cover .orb {
+  position: absolute; right: -70px; top: -70px; width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--gold) 0%, var(--hard) 45%, transparent 70%);
+  opacity: 0.85; filter: blur(2px);
+}
+.cover .orb::after {
+  content: ""; position: absolute; inset: 40px -10px; border-radius: 50%;
+  border: 1px solid rgba(244, 240, 232, 0.25);
+  transform: rotate(-18deg);
+}
+.cover .meta { position: relative; margin-top: 180px; display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  font-family: var(--mono); font-size: 11px; padding: 6px 10px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--mute);
+}
+
+/* bar chart */
+.chart { margin-top: 18px; }
+.chart svg { display: block; width: 100%; height: auto; }
+
+/* sources */
+.split { display: flex; height: 18px; border-radius: 999px; overflow: hidden; margin-top: 18px; background: var(--line); }
+.split div { height: 100%; }
+.legend { display: grid; gap: 8px; margin-top: 14px; }
+.legend div { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+
+/* spectrum */
+.spectrum { position: relative; height: 120px; margin-top: 26px; }
+.spectrum .track {
+  position: absolute; left: 0; right: 0; top: 52px; height: 6px; border-radius: 6px;
+  background: linear-gradient(90deg, var(--soft), var(--mute) 50%, var(--hard));
+}
+.spectrum .node {
+  position: absolute; top: 40px; transform: translateX(-50%); text-align: center; min-width: 0;
+}
+.spectrum .node i {
+  display: block; width: 30px; height: 30px; margin: 0 auto 8px; border-radius: 50%; border: 3px solid var(--bg);
+}
+.spectrum .node b { font-family: var(--display); font-size: 14px; white-space: nowrap; font-weight: 700; }
+.spectrum .node small { display: block; font-family: var(--mono); font-size: 11px; color: var(--mute); }
+.gapline { font-family: var(--mono); font-size: 12px; color: var(--mute); margin-top: 6px; }
+
+/* versatility ring */
+.ring-wrap { display: flex; align-items: center; gap: 22px; margin-top: 22px; }
+.ring {
+  width: 150px; height: 150px; border-radius: 50%; flex: 0 0 150px; display: grid; place-items: center;
+  background: conic-gradient(var(--gold) calc(var(--p) * 1%), var(--line) 0);
+}
+.ring::before { content: ""; grid-area: 1 / 1; width: 118px; height: 118px; border-radius: 50%; background: var(--panel); }
+.ring span { grid-area: 1 / 1; font-family: var(--display); font-size: 34px; font-weight: 800; }
+.ring-stats { display: grid; gap: 12px; min-width: 0; }
+.ring-stats div { min-width: 0; }
+.ring-stats b { font-family: var(--display); font-size: 22px; display: block; }
+.ring-stats small { color: var(--mute); font-size: 12px; }
+
+/* duos */
+.duo { display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); min-width: 0; }
+.duo:first-of-type { border-top: 0; }
+.duo .rk { font-family: var(--mono); color: var(--mute); }
+.duo .nm { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.duo .bar { height: 5px; border-radius: 4px; background: var(--gold); margin-top: 6px; }
+.duo .sc { font-family: var(--display); font-size: 22px; font-weight: 700; }
+
+/* heatmap */
+.heat { display: grid; grid-template-columns: 14px repeat(24, 1fr); gap: 3px; margin-top: 18px; font-family: var(--mono); font-size: 10px; color: var(--mute); }
+.heat .d { display: contents; }
+.heat .cell { aspect-ratio: 1; border-radius: 3px; min-width: 0; }
+.heat .lab { display: flex; align-items: center; }
+.hours { display: grid; grid-template-columns: repeat(4, 1fr); font-family: var(--mono); font-size: 10px; color: var(--mute); margin-top: 6px; }
+
+/* stat tiles */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.tile { border: 1px solid var(--line); border-radius: 18px; padding: 14px; min-width: 0; }
+.tile b { font-family: var(--display); font-size: 24px; display: block; font-variant-numeric: tabular-nums; }
+.tile small { color: var(--mute); font-size: 12px; }
+
+/* ranks */
+.ranks { display: grid; gap: 0; margin-top: 16px; }
+.ranks li { list-style: none; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); min-width: 0; }
+.ranks li:first-child { border-top: 0; }
+.ranks .yr { font-family: var(--mono); color: var(--mute); }
+.ranks .who { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.ranks .who.now { color: var(--gold); }
+.ranks ol, .ranks ul { margin: 0; padding: 0; }
+
+.closer { text-align: left; }
+.closer .line { font-family: var(--display); font-size: 26px; font-weight: 700; line-height: 1.15; margin-top: 16px; text-wrap: balance; }
+
+@property --p { syntax: "<number>"; inherits: false; initial-value: 0; }
+.art-tile { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .slide { animation: rise 0.6s ease both; }
+  .ranks li { animation: slidein 0.5s ease both; animation-delay: calc(var(--i, 0) * 70ms + 120ms); }
+  .chart .bar { transform-box: fill-box; transform-origin: 50% 100%; animation: grow 0.8s cubic-bezier(.2,.8,.2,1) both; }
+  .ring { animation: ringfill 1.4s ease-out both; }
+  .spectrum .node i { animation: pop 0.6s cubic-bezier(.2,.9,.3,1.3) both; }
+  .spectrum .node:last-child i { animation-delay: 0.25s; }
+  .split div { transform-origin: left center; animation: grow-x 0.9s ease-out both; }
+  .split div:nth-child(2) { animation-delay: 0.15s; }
+  .split div:nth-child(3) { animation-delay: 0.3s; }
+  .cover .orb { animation: float 9s ease-in-out infinite; }
+  @keyframes slidein { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes pop { from { transform: scale(0.3); } to { transform: scale(1); } }
+  @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(6deg); } }
+  .slide:nth-child(2) { animation-delay: 0.05s; }
+  .slide:nth-child(3) { animation-delay: 0.1s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+}
+</style>
+</head>
+<body>
+<main class="story" id="story"></main>
+<script>
+const D = /*DATA*/null;
+const fmt = n => n.toLocaleString("en-US");
+const dateStr = s => { const d = new Date(s + (s.length === 10 ? "T00:00:00" : "")); return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); };
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+
+const years = D.years;
+const thisYear = years[years.length - 1];
+const lastYear = years[years.length - 2];
+const mult = (thisYear.n / lastYear.n).toFixed(1);
+const dayEquiv = Math.round(D.hours / 24);
+const srcTotal = D.src.spotify + D.src.local + D.src.soundcloud;
+const pct = n => (100 * n / srcTotal);
+
+// generative cover art: a deterministic gradient + shapes per name, so every artist and season gets its own tile
+const hashStr = (s) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const PAL = ["#ff5d3b", "#f2c66d", "#8fd6e8", "#c58cff", "#7fe0a0", "#ff8fb1", "#6f8cff"];
+const art = (seed, size = 40) => {
+  const h = hashStr(seed);
+  const c1 = PAL[h % PAL.length], c2 = PAL[(h >>> 3) % PAL.length], c3 = PAL[(h >>> 6) % PAL.length];
+  const cx = 14 + (h % 36), cy = 14 + ((h >>> 5) % 36), r = 10 + ((h >>> 9) % 10);
+  const id = "g" + h;
+  return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true" style="flex:0 0 auto;border-radius:12px;display:block">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+    <rect width="64" height="64" fill="url(#${id})"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="${c3}" opacity=".85"/>
+    <circle cx="${64 - cx}" cy="${64 - cy}" r="${Math.round(r / 2)}" fill="#0c0b12" opacity=".35"/></svg>`;
+};
+
+// --- slide builders -------------------------------------------------------
+const cards = [];
+
+cards.push(`
+<section class="slide cover bleed">
+  <div class="kicker">Music Landscape · ${D.year}</div>
+  <div class="orb" aria-hidden="true"></div>
+  <h1>Your year,<br>every source.</h1>
+  <p class="lede">Spotify, local files and SoundCloud in one count. Nothing left out.</p>
+  <div class="meta">
+    <span class="pill">${fmt(D.listens)} listens</span>
+    <span class="pill">${fmt(D.artists)} artists</span>
+    <span class="pill">${D.days} days played</span>
+  </div>
+</section>`);
+
+cards.push(`
+<section class="slide">
+  <div class="kicker">Time, in full</div>
+  <div class="big hard">${fmt(Math.round(D.hours))}</div>
+  <h2>hours of music</h2>
+  <p class="lede">That is ${dayEquiv} full days with nothing else on. You listened on ${D.days} of 365 days, about ${Math.round(D.listens / D.days)} songs on a typical listening day.</p>
+  <div class="tiles">
+    <div class="tile"><b class="mono">${mult}×</b><small>more listens than 2025</small></div>
+    <div class="tile"><b>${fmt(D.tracks)}</b><small>distinct tracks</small></div>
+    <div class="tile"><b>${fmt(D.albums)}</b><small>distinct albums</small></div>
+    <div class="tile"><b>${fmt(D.listens)}</b><small>total listens</small></div>
+  </div>
+  <p class="foot">Minutes are estimates for tracks without a known length.</p>
+</section>`);
+
+// year-over-year bar chart
+const maxN = Math.max(...years.map(y => y.n));
+const barW = 44, gapW = 16, H = 180, top = 22;
+const W = years.length * (barW + gapW);
+const bars = years.map((y, i) => {
+  const h = Math.max(3, (y.n / maxN) * (H - top - 22));
+  const x = i * (barW + gapW);
+  const cur = i === years.length - 1;
+  const fill = cur ? "var(--hard)" : "var(--line)";
+  return `
+    <g>
+      <rect class="bar" style="animation-delay:${i * 70}ms" x="${x}" y="${H - 22 - h}" width="${barW}" height="${h}" rx="8" fill="${fill}"></rect>
+      <text x="${x + barW / 2}" y="${H - 22 - h - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="${cur ? "var(--ink)" : "var(--mute)"}">${(y.n / 1000).toFixed(1)}k</text>
+      <text x="${x + barW / 2}" y="${H - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--mute)">${String(y.y).slice(2)}</text>
+    </g>`;
+}).join("");
+cards.push(`
+<section class="slide">
+  <div class="kicker">${years.length} years of listening</div>
+  <h2>Up ${(100 * (thisYear.n - lastYear.n) / lastYear.n).toFixed(0)}% on last year</h2>
+  <p class="lede">${thisYear.n >= maxN ? `${thisYear.y} is your biggest year so far.` : `${thisYear.y} is below your biggest year.`} Every year counts the same sources.</p>
+  <div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Listens per year, 2019 to 2026">${bars}</svg></div>
+  <p class="foot">Yearly totals come from the raw play history. ${thisYear.y} matches the build's ${fmt(D.listens)}.</p>
+</section>`);
+
+// top artist
+const ta = D.topArtist;
+const taLocalPct = Math.round(100 * ta.by.local / ta.listens);
+cards.push(`
+<section class="slide bleed">
+  <div class="kicker">Artist of the year</div>
+  <div style="display:flex;gap:14px;align-items:center">${art(ta.name, 64)}<h1 style="margin:0">${ta.name}</h1></div>
+  <div class="big gold" style="margin-top:18px">${fmt(ta.listens)}</div>
+  <p class="lede">listens, and ${fmt(Math.round(ta.minutes / 60))} hours of it. Your first listen was ${dateStr(ta.first)}, and ${MONTHS[ta.peakMonth - 1]} was the peak at ${fmt(ta.peakListens)} plays.</p>
+  <div class="split" aria-hidden="true">
+    <div style="width:${100 * ta.by.local / ta.listens}%;background:var(--gold)"></div>
+    <div style="width:${100 * ta.by.spotify / ta.listens}%;background:var(--soft)"></div>
+  </div>
+  <div class="legend mono" style="font-size:12px">
+    <div><span><i class="dot" style="background:var(--gold)"></i>From local files</span><span>${fmt(ta.by.local)} · ${taLocalPct}%</span></div>
+    <div><span><i class="dot" style="background:var(--soft)"></i>From Spotify</span><span>${fmt(ta.by.spotify)}</span></div>
+  </div>
+  <p class="foot">Top song: ${ta.topTrack}.</p>
+</section>`);
+
+// sources
+const srcRows = [
+  ["Spotify", D.src.spotify, "var(--soft)"],
+  ["Local files", D.src.local, "var(--gold)"],
+  ["SoundCloud", D.src.soundcloud, "var(--hard)"],
+];
+cards.push(`
+<section class="slide">
+  <div class="kicker">Where it came from</div>
+  <h2>${Math.round(pct(D.src.spotify))}% streaming,<br>${(100 * D.src.local / srcTotal).toFixed(1)}% your own files</h2>
+  <p class="lede">Most of the year ran through Spotify. The local files are the part no streaming wrap counts.</p>
+  <div class="split" aria-hidden="true">
+    ${srcRows.map(([n, v, c]) => `<div style="width:${pct(v)}%;background:${c}"></div>`).join("")}
+  </div>
+  <div class="legend mono" style="font-size:13px">
+    ${srcRows.map(([n, v, c]) => `<div><span><i class="dot" style="background:${c}"></i>${n}</span><span>${fmt(v)}</span></div>`).join("")}
+  </div>
+  <p class="foot">${D.src.soundcloud ? `SoundCloud adds ${fmt(D.src.soundcloud)} plays this year.` : "No SoundCloud plays this year."}</p>
+</section>`);
+
+// top track + album
+const tt = D.topTrack, tal = D.topAlbum;
+cards.push(`
+<section class="slide">
+  <div class="kicker">On repeat</div>
+  <h2>${tt.title}</h2>
+  <p class="lede">${tt.artist}. ${fmt(tt.listens)} plays, the most of any song this year${tt.allLocal ? ", all from a local file" : ""}.</p>
+  <div class="tiles">
+    <div class="tile"><b class="mono">${tt.listens}</b><small>plays</small></div>
+    <div class="tile"><b class="mono">${tt.peakDay.listens}</b><small>plays on ${dateStr(tt.peakDay.date)}, the peak day</small></div>
+  </div>
+  <div class="tiles" style="margin-top:10px">
+    <div class="tile" style="grid-column:1/-1"><b style="font-size:18px">${tal.title}</b><small>Top album, ${fmt(tal.listens)} listens · ${tal.artist}</small></div>
+  </div>
+</section>`);
+
+// taste spectrum
+const d = D.duality;
+const pA = d ? 100 * d.sa : 0, pB = d ? 100 * d.sb : 0;
+if (d) cards.push(`
+<section class="slide bleed">
+  <div class="kicker">Taste spectrum</div>
+  <h2>Your widest gap</h2>
+  <p class="lede">The two artists you play that sit furthest apart in sound. Soft to hard, by genre.</p>
+  <div class="spectrum" role="img" aria-label="${d.b} is soft, ${d.a} is hard">
+    <div class="track"></div>
+    <div class="node" style="left:${pB}%"><i style="background:var(--soft)"></i><b>${d.b}</b><small>soft · ${d.sb.toFixed(2)}</small></div>
+    <div class="node" style="left:${pA}%"><i style="background:var(--hard)"></i><b>${d.a}</b><small>hard · ${d.sa.toFixed(2)}</small></div>
+  </div>
+  <p class="gapline">gap ${d.gap.toFixed(2)} on a 0–1 scale</p>
+  <p class="foot">Soft is R&amp;B and soul. Hard is hip hop and trap. Scores come from Discogs and MusicBrainz tags.</p>
+</section>`);
+
+// versatility
+const v = D.versatility;
+cards.push(`
+<section class="slide">
+  <div class="kicker">Versatility</div>
+  <h2>How far your taste reaches</h2>
+  <style>@keyframes ringfill{from{--p:0}to{--p:${v.score}}}</style><div class="ring-wrap">
+    <div class="ring" style="--p:${v.score}"><span>${v.score}</span></div>
+    <div class="ring-stats">
+      <div><b>${v.distinct_genres}</b><small>distinct genres in your library</small></div>
+      <div><b>${Math.round(v.top_genre_share * 100)}%</b><small>share of plays in your top genre</small></div>
+      <div><b>${Math.round(v.coverage * 100)}%</b><small>of artists with genre tags</small></div>
+    </div>
+  </div>
+  <p class="lede">Scored 0–100. Every play is spread across its artist's genres, so the more genres you touch evenly, the higher the score.</p>
+</section>`);
+
+// time
+const peakHour = D.byHour.indexOf(Math.max(...D.byHour));
+const peakDay = D.byWeekday.indexOf(Math.max(...D.byWeekday));
+const hourLabel = h => (h === 0 ? "12a" : h < 12 ? h + "a" : h === 12 ? "12p" : (h - 12) + "p");
+const maxHeat = Math.max(...D.heat.flat());
+const heatRows = D.heat.map((row, di) => `
+  <div class="d"><span class="lab">${DAYS[di].slice(0, 1)}</span>
+    ${row.map((n, h) => `<div class="cell" title="${DAYS[di]} ${hourLabel(h)}: ${n}" style="background:rgba(242,198,109,${(0.08 + 0.92 * n / maxHeat).toFixed(2)})"></div>`).join("")}
+  </div>`).join("");
+const s = D.session;
+cards.push(`
+<section class="slide">
+  <div class="kicker">When you listen</div>
+  <h2>Peak at ${hourLabel(peakHour)}, busiest on ${["Mondays","Tuesdays","Wednesdays","Thursdays","Fridays","Saturdays","Sundays"][peakDay]}</h2>
+  <div class="heat" aria-label="Listens by weekday and hour">
+    ${heatRows}
+  </div>
+  <div class="hours"><span>12a</span><span>6a</span><span>12p</span><span>6p</span></div>
+  <div class="tiles">
+    <div class="tile"><b>${fmt(s.listens)}</b><small>listens in one session on ${dateStr(s.start.slice(0, 10))}</small></div>
+    <div class="tile"><b>${(s.minutes / 60).toFixed(1)}h</b><small>that single session, led by ${s.main_artist}</small></div>
+  </div>
+</section>`);
+
+// discovery
+const ds = D.discovery;
+cards.push(`
+<section class="slide bleed">
+  <div class="kicker">New ground</div>
+  <div class="big soft">${fmt(ds.new)}</div>
+  <h2>new artists</h2>
+  <p class="lede">${Math.round(ds.share * 100)}% of your listens went to artists you had not played before this year. ${ds.top.name} led the new crowd with ${fmt(ds.top.listens)} plays.</p>
+</section>`);
+
+// top five artists and songs, each across all sources
+const X = D.extra;
+const list = (rows) => `<ul class="ranks">${rows.map((x, i) => `
+  <li style="--i:${i};grid-template-columns:24px 40px 1fr auto"><span class="yr">${String(i + 1).padStart(2, "0")}</span>
+      ${art(x.name, 40)}
+      <span class="who">${x.name}${x.sub ? `<small class="mono" style="display:block;color:var(--mute);font-size:12px">${x.sub}</small>` : ""}</span>
+      <span class="num">${fmt(x.n)}</span></li>`).join("")}</ul>`;
+const hasLocal = X.top5Local.length > 0;
+const fo = hasLocal && X.top5Local.every(x => x.a === X.top5Local[0].a);
+cards.push(`
+<section class="slide">
+  <div class="kicker">Top five</div>
+  <h2>Artists</h2>
+  ${list(X.top5Artists.all.map(x => ({name: x.a, n: x.n})))}
+  <p class="foot">${X.top5Artists.local.length ? `On local files alone, ${X.top5Artists.local[0].a} leads with ${fmt(X.top5Artists.local[0].n)}.` : "No local-file plays this year."}</p>
+</section>`);
+cards.push(`
+<section class="slide">
+  <div class="kicker">Top five</div>
+  <h2>Songs</h2>
+  ${list(X.top5All.map(x => ({name: x.t, sub: x.a, n: x.n})))}
+  <p class="foot">${!hasLocal ? "No local-file plays this year." : fo ? `Every local-file favorite is ${X.top5Local[0].a}.` : `Top local-file song: ${X.top5Local[0].t}.`}</p>
+</section>`);
+
+// top five albums
+cards.push(`
+<section class="slide">
+  <div class="kicker">Top five</div>
+  <h2>Albums</h2>
+  ${list(X.top5Albums.map(x => ({name: x.t, sub: x.a, n: x.n})))}
+  <p class="foot">Listens across every source for each album.</p>
+</section>`);
+
+// seasonal trends: artist, then song
+cards.push(`
+<section class="slide">
+  <div class="kicker">Seasons</div>
+  <h2>Artist by season</h2>
+  ${list(X.seasons.map(s => ({name: s.artist, sub: s.name, n: s.artistN})))}
+</section>`);
+cards.push(`
+<section class="slide">
+  <div class="kicker">Seasons</div>
+  <h2>Song by season</h2>
+  ${list(X.seasons.map(s => ({name: s.song, sub: `${s.name} · ${s.songArtist}`, n: s.songN})))}
+  <p class="foot">Peak month: ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][X.peakMonth.m - 1]}, led by ${X.peakMonth.artist}.</p>
+</section>`);
+
+// closer
+cards.push(`
+<section class="slide closer bleed">
+  <div class="kicker">2026, in one line</div>
+  <p class="line">${fmt(D.listens)} listens across ${fmt(D.artists)} artists, from Spotify to the files you saved.</p>
+  <p class="foot">Built from data/wrapped.json. Generated ${new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}.</p>
+</section>`);
+
+document.getElementById("story").innerHTML = cards.join("");
+</script>
+</body>
+</html>

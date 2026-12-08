@@ -1,0 +1,11 @@
+.env
+data/*.db
+data/wrapped.json
+__pycache__/
+.pytest_cache/
+.venv/
+mockup/wrapped.html
+mockup/wrapped_static.html
+user_rules.json
+PENDING.md
+*.log

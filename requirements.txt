@@ -1,0 +1,3 @@
+requests>=2.31
+mutagen>=1.47   # optional: reads tags from local music files (falls back to filenames without it)
+pytest>=8       # tests only

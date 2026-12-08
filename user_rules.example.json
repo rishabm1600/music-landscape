@@ -1,0 +1,25 @@
+{
+  "_help": "Copy to user_rules.json and edit. Keys are folded artist names (lowercase, no punctuation). Lists are added to the shared defaults; dicts are merged.",
+  "aliases": {
+    "example variant": "example artist"
+  },
+  "not_artists": [
+    "example track title"
+  ],
+  "keep_together": [
+    "simon and garfunkel"
+  ],
+  "uploader_keywords": {
+    "example": "example artist"
+  },
+  "focus_sources": [
+    "spotify",
+    "local"
+  ],
+  "duality_pairs": [
+    [
+      "example artist a",
+      "example artist b"
+    ]
+  ]
+}

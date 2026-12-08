@@ -1,0 +1,1035 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-04T00:45:26+00:00",
+  "year": 2026,
+  "timezone": "America/Los_Angeles",
+  "user": {
+    "lastfm": "example-user",
+    "soundcloud": "example-user"
+  },
+  "coverage": {
+    "first_listen": "2026-01-01T12:00:00-08:00",
+    "last_listen": "2026-11-26T11:35:00-08:00",
+    "sources_present": [
+      "local",
+      "soundcloud",
+      "spotify"
+    ],
+    "attribution": {
+      "default": 1,
+      "local_file": 1246,
+      "soundcloud_like": 425,
+      "spotify_history_match": 2476
+    },
+    "minutes_are_estimates": true
+  },
+  "totals": {
+    "listens": 4147,
+    "minutes": 13882,
+    "hours": 231.4,
+    "unique_artists": 6,
+    "unique_tracks": 7,
+    "unique_albums": 4,
+    "days_listened": 314,
+    "avg_listens_per_active_day": 13.2
+  },
+  "sources": {
+    "spotify": {
+      "listens": 2476,
+      "minutes": 8666,
+      "share": 0.5971,
+      "unique_artists": 4,
+      "top_artists": [
+        {
+          "name": "Frank Ocean",
+          "key": "frank ocean",
+          "listens": 645
+        },
+        {
+          "name": "Kendrick Lamar",
+          "key": "kendrick lamar",
+          "listens": 643
+        },
+        {
+          "name": "SZA",
+          "key": "sza",
+          "listens": 625
+        },
+        {
+          "name": "Tyler, The Creator",
+          "key": "tyler the creator",
+          "listens": 563
+        }
+      ],
+      "top_tracks": [
+        {
+          "title": "Pink + White",
+          "artist": "Frank Ocean",
+          "listens": 645
+        },
+        {
+          "title": "luther",
+          "artist": "Kendrick Lamar",
+          "listens": 643
+        },
+        {
+          "title": "Saturn",
+          "artist": "SZA",
+          "listens": 625
+        },
+        {
+          "title": "St. Chroma",
+          "artist": "Tyler, The Creator",
+          "listens": 563
+        }
+      ]
+    },
+    "local": {
+      "listens": 1246,
+      "minutes": 4153,
+      "share": 0.3005,
+      "unique_artists": 1,
+      "top_artists": [
+        {
+          "name": "Playboi Carti",
+          "key": "playboi carti",
+          "listens": 1246
+        }
+      ],
+      "top_tracks": [
+        {
+          "title": "Hardest Thing",
+          "artist": "Playboi Carti",
+          "listens": 628
+        },
+        {
+          "title": "Golden Girl (feat. Tyler, The Creator)",
+          "artist": "Playboi Carti",
+          "listens": 618
+        }
+      ]
+    },
+    "soundcloud": {
+      "listens": 425,
+      "minutes": 1062,
+      "share": 0.1025,
+      "unique_artists": 1,
+      "top_artists": [
+        {
+          "name": "Nettspend",
+          "key": "nettspend",
+          "listens": 425
+        }
+      ],
+      "top_tracks": [
+        {
+          "title": "Shine n Peace",
+          "artist": "Nettspend",
+          "listens": 425
+        }
+      ],
+      "likes_all_time": 2,
+      "reposts_all_time": 0,
+      "likes_this_year": 2,
+      "top_liked_artists": [
+        {
+          "name": "Nettspend",
+          "key": "nettspend",
+          "likes": 1
+        },
+        {
+          "name": "Ken Carson",
+          "key": "ken carson",
+          "likes": 1
+        }
+      ],
+      "recent_likes": [
+        {
+          "title": "untitled leak",
+          "artist": "Ken Carson",
+          "url": "https://soundcloud.com/x/leak"
+        },
+        {
+          "title": "Shine n Peace",
+          "artist": "Nettspend",
+          "url": "https://soundcloud.com/nettspend/shine"
+        }
+      ],
+      "top_genres": [
+        "rap"
+      ]
+    }
+  },
+  "top_artists": [
+    {
+      "rank": 1,
+      "name": "Playboi Carti",
+      "key": "playboi carti",
+      "listens": 1246,
+      "minutes": 4153,
+      "share": 0.3005,
+      "by_source": {
+        "local": 1246
+      },
+      "tags": [
+        "rage"
+      ],
+      "first_heard": "2026-01-01",
+      "new_this_year": true,
+      "top_track": "Hardest Thing",
+      "peak_month": {
+        "month": 6,
+        "listens": 135
+      }
+    },
+    {
+      "rank": 2,
+      "name": "Frank Ocean",
+      "key": "frank ocean",
+      "listens": 645,
+      "minutes": 2258,
+      "share": 0.1555,
+      "by_source": {
+        "spotify": 645
+      },
+      "tags": [
+        "rnb"
+      ],
+      "first_heard": "2025-05-31",
+      "new_this_year": false,
+      "top_track": "Pink + White",
+      "peak_month": {
+        "month": 1,
+        "listens": 72
+      }
+    },
+    {
+      "rank": 3,
+      "name": "Kendrick Lamar",
+      "key": "kendrick lamar",
+      "listens": 643,
+      "minutes": 2250,
+      "share": 0.1551,
+      "by_source": {
+        "spotify": 643
+      },
+      "tags": [
+        "hip-hop"
+      ],
+      "first_heard": "2026-01-01",
+      "new_this_year": true,
+      "top_track": "luther",
+      "peak_month": {
+        "month": 10,
+        "listens": 77
+      }
+    },
+    {
+      "rank": 4,
+      "name": "SZA",
+      "key": "sza",
+      "listens": 625,
+      "minutes": 2188,
+      "share": 0.1507,
+      "by_source": {
+        "spotify": 625
+      },
+      "tags": [
+        "rnb"
+      ],
+      "first_heard": "2026-01-03",
+      "new_this_year": true,
+      "top_track": "Saturn",
+      "peak_month": {
+        "month": 6,
+        "listens": 65
+      }
+    },
+    {
+      "rank": 5,
+      "name": "Tyler, The Creator",
+      "key": "tyler the creator",
+      "listens": 563,
+      "minutes": 1970,
+      "share": 0.1358,
+      "by_source": {
+        "spotify": 563
+      },
+      "tags": [
+        "hip-hop"
+      ],
+      "first_heard": "2026-01-01",
+      "new_this_year": true,
+      "top_track": "St. Chroma",
+      "peak_month": {
+        "month": 7,
+        "listens": 63
+      }
+    },
+    {
+      "rank": 6,
+      "name": "Nettspend",
+      "key": "nettspend",
+      "listens": 425,
+      "minutes": 1062,
+      "share": 0.1025,
+      "by_source": {
+        "soundcloud": 425
+      },
+      "tags": [],
+      "first_heard": "2026-01-03",
+      "new_this_year": true,
+      "top_track": "Shine n Peace",
+      "peak_month": {
+        "month": 6,
+        "listens": 48
+      }
+    }
+  ],
+  "top_tracks": [
+    {
+      "rank": 1,
+      "title": "Pink + White",
+      "artist": "Frank Ocean",
+      "listens": 645,
+      "minutes": 2258,
+      "by_source": {
+        "spotify": 645
+      },
+      "first_heard": "2026-01-01",
+      "peak_day": {
+        "date": "2026-04-24",
+        "listens": 9
+      }
+    },
+    {
+      "rank": 2,
+      "title": "luther",
+      "artist": "Kendrick Lamar",
+      "listens": 643,
+      "minutes": 2250,
+      "by_source": {
+        "spotify": 643
+      },
+      "first_heard": "2026-01-01",
+      "peak_day": {
+        "date": "2026-10-15",
+        "listens": 8
+      }
+    },
+    {
+      "rank": 3,
+      "title": "Hardest Thing",
+      "artist": "Playboi Carti",
+      "listens": 628,
+      "minutes": 2093,
+      "by_source": {
+        "local": 628
+      },
+      "first_heard": "2026-01-03",
+      "peak_day": {
+        "date": "2026-08-01",
+        "listens": 9
+      }
+    },
+    {
+      "rank": 4,
+      "title": "Saturn",
+      "artist": "SZA",
+      "listens": 625,
+      "minutes": 2188,
+      "by_source": {
+        "spotify": 625
+      },
+      "first_heard": "2026-01-03",
+      "peak_day": {
+        "date": "2026-03-30",
+        "listens": 7
+      }
+    },
+    {
+      "rank": 5,
+      "title": "Golden Girl (feat. Tyler, The Creator)",
+      "artist": "Playboi Carti",
+      "listens": 618,
+      "minutes": 2060,
+      "by_source": {
+        "local": 618
+      },
+      "first_heard": "2026-01-01",
+      "peak_day": {
+        "date": "2026-08-28",
+        "listens": 8
+      }
+    },
+    {
+      "rank": 6,
+      "title": "St. Chroma",
+      "artist": "Tyler, The Creator",
+      "listens": 563,
+      "minutes": 1970,
+      "by_source": {
+        "spotify": 563
+      },
+      "first_heard": "2026-01-01",
+      "peak_day": {
+        "date": "2026-02-10",
+        "listens": 8
+      }
+    },
+    {
+      "rank": 7,
+      "title": "Shine n Peace",
+      "artist": "Nettspend",
+      "listens": 425,
+      "minutes": 1062,
+      "by_source": {
+        "soundcloud": 425
+      },
+      "first_heard": "2026-01-03",
+      "peak_day": {
+        "date": "2026-02-18",
+        "listens": 7
+      }
+    }
+  ],
+  "top_albums": [
+    {
+      "rank": 1,
+      "title": "Blonde",
+      "artist": "Frank Ocean",
+      "listens": 645,
+      "by_source": {
+        "spotify": 645
+      }
+    },
+    {
+      "rank": 2,
+      "title": "GNX",
+      "artist": "Kendrick Lamar",
+      "listens": 643,
+      "by_source": {
+        "spotify": 643
+      }
+    },
+    {
+      "rank": 3,
+      "title": "SOS Deluxe",
+      "artist": "SZA",
+      "listens": 625,
+      "by_source": {
+        "spotify": 625
+      }
+    },
+    {
+      "rank": 4,
+      "title": "CHROMAKOPIA",
+      "artist": "Tyler, The Creator",
+      "listens": 563,
+      "by_source": {
+        "spotify": 563
+      }
+    }
+  ],
+  "genres": {
+    "overall": [
+      {
+        "tag": "rnb",
+        "share": 0.3412
+      },
+      {
+        "tag": "rage",
+        "share": 0.3348
+      },
+      {
+        "tag": "hip-hop",
+        "share": 0.324
+      }
+    ],
+    "by_source": {
+      "spotify": [
+        {
+          "tag": "rnb",
+          "share": 0.5129
+        },
+        {
+          "tag": "hip-hop",
+          "share": 0.4871
+        }
+      ],
+      "local": [
+        {
+          "tag": "rage",
+          "share": 1.0
+        }
+      ],
+      "soundcloud": []
+    }
+  },
+  "time": {
+    "by_hour": [
+      58,
+      36,
+      15,
+      11,
+      6,
+      1,
+      0,
+      0,
+      0,
+      0,
+      53,
+      189,
+      277,
+      340,
+      348,
+      387,
+      473,
+      473,
+      384,
+      346,
+      264,
+      209,
+      164,
+      113
+    ],
+    "by_weekday": [
+      556,
+      627,
+      610,
+      573,
+      600,
+      577,
+      604
+    ],
+    "heatmap": [
+      [
+        4,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        32,
+        35,
+        56,
+        37,
+        57,
+        65,
+        72,
+        59,
+        43,
+        35,
+        23,
+        19,
+        9
+      ],
+      [
+        7,
+        4,
+        4,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        27,
+        31,
+        43,
+        55,
+        52,
+        70,
+        81,
+        67,
+        54,
+        44,
+        33,
+        24,
+        18
+      ],
+      [
+        9,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12,
+        46,
+        52,
+        51,
+        54,
+        43,
+        57,
+        61,
+        52,
+        52,
+        41,
+        31,
+        23,
+        22
+      ],
+      [
+        15,
+        10,
+        4,
+        7,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        6,
+        15,
+        30,
+        53,
+        35,
+        52,
+        75,
+        65,
+        51,
+        48,
+        33,
+        27,
+        27,
+        15
+      ],
+      [
+        8,
+        6,
+        3,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        24,
+        39,
+        36,
+        42,
+        57,
+        65,
+        71,
+        52,
+        56,
+        44,
+        35,
+        31,
+        23
+      ],
+      [
+        11,
+        6,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        24,
+        45,
+        55,
+        61,
+        57,
+        62,
+        58,
+        42,
+        43,
+        34,
+        31,
+        23,
+        14
+      ],
+      [
+        4,
+        4,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        21,
+        45,
+        46,
+        64,
+        69,
+        79,
+        65,
+        61,
+        50,
+        33,
+        29,
+        17,
+        12
+      ]
+    ],
+    "by_month": [
+      {
+        "month": 1,
+        "listens": 404,
+        "minutes": 1352,
+        "top_artist": "Playboi Carti",
+        "top_track": "Pink + White"
+      },
+      {
+        "month": 2,
+        "listens": 380,
+        "minutes": 1265,
+        "top_artist": "Playboi Carti",
+        "top_track": "Pink + White"
+      },
+      {
+        "month": 3,
+        "listens": 369,
+        "minutes": 1235,
+        "top_artist": "Playboi Carti",
+        "top_track": "Saturn"
+      },
+      {
+        "month": 4,
+        "listens": 353,
+        "minutes": 1183,
+        "top_artist": "Playboi Carti",
+        "top_track": "luther"
+      },
+      {
+        "month": 5,
+        "listens": 399,
+        "minutes": 1336,
+        "top_artist": "Playboi Carti",
+        "top_track": "Hardest Thing"
+      },
+      {
+        "month": 6,
+        "listens": 442,
+        "minutes": 1476,
+        "top_artist": "Playboi Carti",
+        "top_track": "Hardest Thing"
+      },
+      {
+        "month": 7,
+        "listens": 409,
+        "minutes": 1368,
+        "top_artist": "Playboi Carti",
+        "top_track": "luther"
+      },
+      {
+        "month": 8,
+        "listens": 375,
+        "minutes": 1259,
+        "top_artist": "Playboi Carti",
+        "top_track": "Pink + White"
+      },
+      {
+        "month": 9,
+        "listens": 351,
+        "minutes": 1171,
+        "top_artist": "Playboi Carti",
+        "top_track": "Pink + White"
+      },
+      {
+        "month": 10,
+        "listens": 397,
+        "minutes": 1343,
+        "top_artist": "Playboi Carti",
+        "top_track": "luther"
+      },
+      {
+        "month": 11,
+        "listens": 268,
+        "minutes": 893,
+        "top_artist": "Playboi Carti",
+        "top_track": "Golden Girl (feat. Tyler, The Creator)"
+      },
+      {
+        "month": 12,
+        "listens": 0,
+        "minutes": 0,
+        "top_artist": null,
+        "top_track": null
+      }
+    ],
+    "biggest_day": {
+      "date": "2026-07-10",
+      "listens": 28,
+      "minutes": 92,
+      "top_track": "Pink + White"
+    },
+    "longest_streak": {
+      "days": 57,
+      "start": "2026-05-16",
+      "end": "2026-07-11"
+    },
+    "night_owl_share": 0.0304
+  },
+  "discovery": {
+    "new_artists": 5,
+    "new_artist_listen_share": 0.8445,
+    "top_new_artists": [
+      {
+        "name": "Playboi Carti",
+        "listens": 1246,
+        "first_heard": "2026-01-01"
+      },
+      {
+        "name": "Kendrick Lamar",
+        "listens": 643,
+        "first_heard": "2026-01-01"
+      },
+      {
+        "name": "SZA",
+        "listens": 625,
+        "first_heard": "2026-01-03"
+      },
+      {
+        "name": "Tyler, The Creator",
+        "listens": 563,
+        "first_heard": "2026-01-01"
+      },
+      {
+        "name": "Nettspend",
+        "listens": 425,
+        "first_heard": "2026-01-03"
+      }
+    ],
+    "longtime_favorites": [
+      {
+        "name": "Frank Ocean",
+        "years": [
+          2025,
+          2026
+        ],
+        "listens": 645
+      }
+    ]
+  },
+  "obsessions": {
+    "on_repeat": {
+      "title": "Pink + White",
+      "artist": "Frank Ocean",
+      "date": "2026-04-24",
+      "listens": 9
+    },
+    "longest_session": {
+      "start": "2026-07-29T11:35:00-07:00",
+      "listens": 11,
+      "minutes": 162,
+      "main_artist": "Playboi Carti",
+      "main_artist_listens": 4
+    },
+    "sessions": 1922
+  },
+  "overlap": {
+    "spotify": 4,
+    "local": 1,
+    "soundcloud": 2,
+    "spotify_local": 0,
+    "spotify_soundcloud": 0,
+    "local_soundcloud": 0,
+    "all_three": 0
+  },
+  "exclusives": {
+    "local_only": [
+      "Playboi Carti"
+    ],
+    "soundcloud_only_never_played": [
+      "Ken Carson"
+    ],
+    "spotify_only": [
+      "Frank Ocean",
+      "Kendrick Lamar",
+      "SZA",
+      "Tyler, The Creator"
+    ]
+  },
+  "landscape": {
+    "nodes": [
+      {
+        "id": "playboi carti",
+        "name": "Playboi Carti",
+        "listens": 1246,
+        "primary_source": "local",
+        "source_mix": {
+          "local": 1246
+        },
+        "tag": "rage",
+        "new_this_year": true,
+        "soundcloud_liked": false
+      },
+      {
+        "id": "frank ocean",
+        "name": "Frank Ocean",
+        "listens": 645,
+        "primary_source": "spotify",
+        "source_mix": {
+          "spotify": 645
+        },
+        "tag": "rnb",
+        "new_this_year": false,
+        "soundcloud_liked": false
+      },
+      {
+        "id": "kendrick lamar",
+        "name": "Kendrick Lamar",
+        "listens": 643,
+        "primary_source": "spotify",
+        "source_mix": {
+          "spotify": 643
+        },
+        "tag": "hip-hop",
+        "new_this_year": true,
+        "soundcloud_liked": false
+      },
+      {
+        "id": "sza",
+        "name": "SZA",
+        "listens": 625,
+        "primary_source": "spotify",
+        "source_mix": {
+          "spotify": 625
+        },
+        "tag": "rnb",
+        "new_this_year": true,
+        "soundcloud_liked": false
+      },
+      {
+        "id": "tyler the creator",
+        "name": "Tyler, The Creator",
+        "listens": 563,
+        "primary_source": "spotify",
+        "source_mix": {
+          "spotify": 563
+        },
+        "tag": "hip-hop",
+        "new_this_year": true,
+        "soundcloud_liked": false
+      },
+      {
+        "id": "nettspend",
+        "name": "Nettspend",
+        "listens": 425,
+        "primary_source": "soundcloud",
+        "source_mix": {
+          "soundcloud": 425
+        },
+        "tag": null,
+        "new_this_year": true,
+        "soundcloud_liked": true
+      },
+      {
+        "id": "ken carson",
+        "name": "Ken Carson",
+        "listens": 0,
+        "primary_source": "soundcloud",
+        "source_mix": {},
+        "tag": null,
+        "new_this_year": null,
+        "soundcloud_liked": true,
+        "signal_only": true,
+        "likes": 1
+      }
+    ],
+    "edges": [
+      {
+        "source": "kendrick lamar",
+        "target": "playboi carti",
+        "weight": 384
+      },
+      {
+        "source": "playboi carti",
+        "target": "sza",
+        "weight": 380
+      },
+      {
+        "source": "frank ocean",
+        "target": "playboi carti",
+        "weight": 378
+      },
+      {
+        "source": "playboi carti",
+        "target": "tyler the creator",
+        "weight": 314
+      },
+      {
+        "source": "nettspend",
+        "target": "playboi carti",
+        "weight": 244
+      },
+      {
+        "source": "frank ocean",
+        "target": "kendrick lamar",
+        "weight": 206
+      },
+      {
+        "source": "frank ocean",
+        "target": "sza",
+        "weight": 190
+      },
+      {
+        "source": "kendrick lamar",
+        "target": "sza",
+        "weight": 187
+      },
+      {
+        "source": "kendrick lamar",
+        "target": "tyler the creator",
+        "weight": 181
+      },
+      {
+        "source": "sza",
+        "target": "tyler the creator",
+        "weight": 179
+      },
+      {
+        "source": "frank ocean",
+        "target": "tyler the creator",
+        "weight": 164
+      },
+      {
+        "source": "frank ocean",
+        "target": "nettspend",
+        "weight": 135
+      },
+      {
+        "source": "kendrick lamar",
+        "target": "nettspend",
+        "weight": 126
+      },
+      {
+        "source": "nettspend",
+        "target": "sza",
+        "weight": 112
+      },
+      {
+        "source": "nettspend",
+        "target": "tyler the creator",
+        "weight": 112
+      }
+    ],
+    "note": "Edges = artists played near each other in the same listening session. Layout is up to the front end."
+  },
+  "_note": "FAKE DATA from tests/test_pipeline.py \u2014 for designing only. Run `python -m landscape all` for your real file."
+}
